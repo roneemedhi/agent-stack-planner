@@ -1,9 +1,11 @@
 name: Unpack v1.2.0
 on:
+  workflow_dispatch:
   push:
     paths: ["*.zip"]
 permissions:
   contents: write
+  workflows: write
 jobs:
   unpack:
     runs-on: ubuntu-latest
