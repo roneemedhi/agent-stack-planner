@@ -1,0 +1,12 @@
+{
+ "name": "agent-stack-planner",
+ "version": "1.0.0",
+ "private": false,
+ "type": "module",
+ "description": "Choose an agent stack without repo overload",
+ "scripts": {
+  "test": "node --test tests/logic.test.mjs",
+  "start": "python3 -m http.server 8000"
+ },
+ "license": "MIT"
+}
