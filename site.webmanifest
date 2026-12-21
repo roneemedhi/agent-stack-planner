@@ -1,0 +1,16 @@
+{
+ "name": "Agent Stack Planner",
+ "short_name": "Agent Stack Planner",
+ "start_url": ".",
+ "scope": ".",
+ "display": "standalone",
+ "background_color": "#FFF6E5",
+ "theme_color": "#FFF6E5",
+ "icons": [
+  {
+   "src": "favicon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  }
+ ]
+}
