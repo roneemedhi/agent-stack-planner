@@ -2,8 +2,8 @@
 
 Choose an agent stack without repo overload.
 
-## Live Production App
-https://agentstack.productbyronee.me/
+🚀 **Live Interactive Demo:** [Launch App](https://agentstack.productbyronee.me)  
+🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
 
 ## Who it helps
 AI builders and small teams. Too many agent repos, skills and MCP tools, no safe way to pick a small compatible stack.
