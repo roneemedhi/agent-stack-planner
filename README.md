@@ -7,6 +7,8 @@ Choose a practical AI agent stack by comparing capability, complexity, cost and 
 
 ![Agent Stack Planner dashboard comparing agent stack options and scores](docs/preview-desktop.jpg)
 
+![Phone preview](docs/preview-phone.jpg)
+
 ## Overview
 
 Choose a practical AI agent stack by comparing capability, complexity, cost and operational risk, without repo overload.
