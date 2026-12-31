@@ -142,3 +142,7 @@ main.wrap{max-width:none;padding:0 28px}.v2-banner{letter-spacing:.34em;font-siz
 @media(min-width:1024px){.stage-svg{height:470px;width:auto;max-width:100%}}
 
 @media(max-width:900px){#dashboard .span4,#dashboard .span8,#dashboard .span12{grid-column:span 12!important}}
+
+/* audit contrast fix, 31 Dec 2026 */
+html[data-theme=light] .v2-banner{color:#14532d!important}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:6px 2px}

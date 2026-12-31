@@ -80,9 +80,9 @@ function init(){
   $("#reset").addEventListener("click",()=>{state={...CONFIG.defaults};localStorage.removeItem(CONFIG.repo);buildFields();render()});
   $("#theme").addEventListener("click",()=>{
     const cur=document.documentElement.dataset.theme==="dark"?"light":"dark";
-    document.documentElement.dataset.theme=cur;localStorage.setItem(CONFIG.repo+"-theme",cur);
+    document.documentElement.dataset.theme=cur;document.documentElement.style.colorScheme=cur;localStorage.setItem(CONFIG.repo+"-theme",cur);syncThemeButton();
   });
-  const savedTheme=localStorage.getItem(CONFIG.repo+"-theme");if(savedTheme)document.documentElement.dataset.theme=savedTheme;
+  function syncThemeButton(){const dark=document.documentElement.dataset.theme==="dark";const b=$("#theme");if(b){b.setAttribute("aria-pressed",String(dark));b.setAttribute("aria-label",dark?"Switch to light theme":"Switch to dark theme");}}syncThemeButton();
   $("#lang").addEventListener("change",e=>{
     const d=I18N[e.target.value]||I18N.en;
     $$("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(d[k])el.textContent=d[k]});

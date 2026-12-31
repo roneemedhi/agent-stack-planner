@@ -94,8 +94,10 @@ export const CONFIG={
   "inference economics"
  ]
 }
-export function clamp(x,lo,hi){return Math.min(hi,Math.max(lo,x))}
-export function compute(v){
+export function clamp(x,lo,hi){const n=Number(x);return Math.min(hi,Math.max(lo,Number.isFinite(n)?n:lo))}
+// Numeric inputs are limited to 0 to 1,000,000 unless a tighter range is stated.
+export function clampNumber(value,min=0,max=1000000){return clamp(value,min,max)}
+export function compute(input){const v={...(input||{})};for(const f of CONFIG.fields){if(f.t==='select'){if(!f.o.includes(v[f.k]))v[f.k]=f.d;}else v[f.k]=clampNumber(v[f.k]??f.d,f.mn??0,f.mx??1000000);}
 const base={coding:['Code agent','Context docs','Task planner'],research:['Research agent','RAG search','Citation checker'],support:['Support copilot','Knowledge retrieval','Escalation queue'],marketing:['Content workflow','SEO audit','Approval board'],data:['Data agent','SQL guardrails','Chart builder']}[v.goal];
 const score=Math.round(clamp(40+v.experience*.3+v.security*.2-Math.max(0,v.autonomy-70)*.5+(v.budget>=50?10:0),5,98));
 const rows=base.map((x,i)=>[x,['Core','Context','Control'][i],v.security>75?'Review licence + permissions':'Standard review',i===0?'Install first':'Install after core']);
