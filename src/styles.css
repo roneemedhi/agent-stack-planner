@@ -58,3 +58,17 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);t
 .offline-banner,.app-error{padding:10px 16px;text-align:center;font-weight:600;background:var(--surface);border-bottom:1px solid var(--line)}
 .app-error{background:color-mix(in srgb,var(--err) 14%,var(--bg))}
 [aria-invalid="true"]{outline:2px solid var(--err)}
+
+/* UI/UX and theme audit, 31 Dec 2026: overlap-free 320-2560px, both themes. */
+html,body{max-width:100%;overflow-x:clip}
+*,*::before,*::after{min-width:0}
+img,canvas,svg,video{max-width:100%}
+p,li,td,th,span,b,strong,a,button,label{overflow-wrap:break-word}
+table{display:block;max-width:100%;overflow-x:auto}
+.navlinks a,.chip,button,select,input[type=search]{min-height:44px}
+.navlinks a{display:inline-flex;align-items:center;padding:6px 2px}
+.controls{align-items:center}
+.chips-wrap{margin-top:14px}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+@media (max-width:760px){.wrap{padding:0 14px}.hero,.grid{grid-template-columns:1fr!important}.span4,.span6,.span8,.span12{grid-column:span 12!important}.kpis{grid-template-columns:1fr!important}h1{font-size:clamp(2rem,11vw,3rem)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
